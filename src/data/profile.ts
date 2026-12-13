@@ -7,8 +7,12 @@ export interface ProjectItem {
   title: string;
   context: string;
   status: string;
+  accentVariant: "teal" | "orange";
   impact: string;
   description: string;
+  challenge: string;
+  architecture: string;
+  outcome: string;
   stack: string[];
   github?: string;
 }
@@ -42,7 +46,7 @@ export const PROFILE = {
   shortName: "Abdullah Tanveer",
   role: "Data & Automation Engineer",
   tagline:
-    "Designing industrial data pipelines, optimization systems, and enterprise ERP infrastructure that turn messy operational workflows into reliable software.",
+    "Designing industrial data pipelines, optimization engines, and enterprise ERP infrastructure that replace manual spreadsheets with reliable software.",
   availability: "Open to Data Engineering roles & European M.Sc. research",
   location: "Faisalabad, Punjab, Pakistan (Open to Relocation)",
   email: "abdullahdev804@gmail.com",
@@ -55,11 +59,10 @@ export const PROFILE = {
 } as const;
 
 export const NAV_ITEMS = [
-  { href: "#projects", label: "Work" },
-  { href: "#experience", label: "Experience" },
+  { href: "#work", label: "Work" },
+  { href: "#domains", label: "Experience" },
   { href: "#about", label: "About" },
-  { href: "#skills", label: "Skills" },
-  { href: "#contact", label: "Contact" },
+  { href: "#credentials", label: "Credentials" },
 ] as const;
 
 export const IMPACT_METRICS: ImpactMetric[] = [
@@ -74,9 +77,16 @@ export const PROJECTS: ProjectItem[] = [
     title: "Assembly Line Balancing Optimization System",
     context: "Huqas Apparel Pvt Ltd",
     status: "Production · Private",
+    accentVariant: "teal",
     impact: "Efficiency 35-40% -> 55-60% | Planning 2-3 hrs -> minutes",
     description:
-      "Built with Industrial Engineering and a senior BI consultant using Python, FastAPI, Flask, Plotly, and Matplotlib. Implements Ranked Positional Weight (RPW) and greedy workstation-matching heuristics constrained by Standard Allowed Minutes (SAM), task precedence, and cycle time, with KPI dashboards and Excel exports used daily on the factory floor.",
+      "Built with Industrial Engineering and a senior BI consultant using Python, FastAPI, Flask, Plotly, and Matplotlib. Implements Ranked Positional Weight (RPW) and greedy workstation-matching heuristics constrained by Standard Allowed Minutes (SAM), task precedence, and cycle time.",
+    challenge:
+      "Industrial engineers spent 2-3 hours every morning manually balancing garment sewing lines in spreadsheets, causing workstation bottlenecks and 35-40% baseline line efficiency.",
+    architecture:
+      "Python backend (FastAPI & Flask) implementing Ranked Positional Weight (RPW) and greedy workstation-matching heuristics under Standard Allowed Minutes (SAM), task precedence graphs, and cycle-time constraints, paired with Plotly/Matplotlib KPI views and Excel export.",
+    outcome:
+      "Raised physical assembly line efficiency from 35-40% to 55-60%, reduced daily planning from 2-3 hours to minutes, and cut avoidable worker overtime.",
     stack: [
       "Python",
       "FastAPI",
@@ -90,9 +100,16 @@ export const PROJECTS: ProjectItem[] = [
     title: "Automated Tech Pack BOM & Demand Pipeline",
     context: "Huqas Apparel Pvt Ltd",
     status: "Production · Private",
+    accentVariant: "teal",
     impact: "30-50 page customer PDFs -> 8-table normalized schema",
     description:
-      "Automated parser and procurement validation tool using Python, Pandas, openpyxl, Streamlit, and PostgreSQL schema modeling. Extracts Bills of Materials, sizing matrices, and fabric consumption from semi-structured PDFs while auditing legacy workbooks to resolve duplicate entries, placeholder values, and unmapped orders.",
+      "Automated parser and procurement validation tool using Python, Pandas, openpyxl, Streamlit, and PostgreSQL schema modeling. Extracts Bills of Materials, sizing matrices, and fabric consumption from semi-structured PDFs while auditing legacy workbooks.",
+    challenge:
+      "Customer Tech Pack PDFs (30-50 pages each) and legacy factory workbooks contained duplicate BOM entries, placeholder values, and unmapped style/size orders that slowed procurement.",
+    architecture:
+      "Python ingestion and validation pipeline using Pandas, openpyxl, and Streamlit, backed by an 8-table normalized PostgreSQL schema design for automated BOM demand calculation and anomaly auditing.",
+    outcome:
+      "Established the factory's first formal data governance layer, converting semi-structured customer PDFs into clean relational Excel and SQL procurement tables.",
     stack: [
       "Python",
       "Pandas",
@@ -106,9 +123,16 @@ export const PROJECTS: ProjectItem[] = [
     title: "Enterprise ERPNext & MariaDB ETL Migration",
     context: "Huqas Apparel Pvt Ltd",
     status: "Production · Private",
+    accentVariant: "teal",
     impact: "Legacy spreadsheets -> clean 3NF MariaDB production store",
     description:
-      "Co-leading ERPNext rollout alongside a senior BI consultant by engineering custom Python ETL, deduplication, validation, and relational seeding scripts that standardize years of fragmented factory spreadsheets and manual logbooks into normalized MariaDB tables.",
+      "Co-leading ERPNext rollout alongside a senior BI consultant by engineering custom Python ETL, deduplication, validation, and relational seeding scripts that standardize years of fragmented factory spreadsheets into normalized MariaDB tables.",
+    challenge:
+      "Years of operational factory data lived across disconnected Excel sheets and manual logbooks with inconsistent identifiers and duplicate records.",
+    architecture:
+      "Custom Python ETL, schema validation, deduplication, and 3NF database seeding scripts co-developed alongside a senior BI consultant for MariaDB-backed ERPNext deployment.",
+    outcome:
+      "Standardized historical operational records into a clean, relational MariaDB production store supporting plant-wide ERP adoption.",
     stack: [
       "Python ETL",
       "MariaDB",
@@ -122,9 +146,16 @@ export const PROJECTS: ProjectItem[] = [
     title: "Wed-Connect AI Vendor Marketplace",
     context: "GCUF Final Year Capstone · NICF",
     status: "Open Source",
+    accentVariant: "orange",
     impact: "Multi-tenant RBAC platform with Gemini-powered matching",
     description:
-      "Full-stack wedding vendor marketplace built at the National Incubation Center Faisalabad (NICF) featuring Customer, Vendor, and Admin RBAC dashboards and Gemini API recommendations. Debugging large-scale uncleaned vendor seeding in MongoDB sparked my shift into dedicated Data Engineering.",
+      "Full-stack wedding vendor marketplace built at the National Incubation Center Faisalabad (NICF) featuring Customer, Vendor, and Admin RBAC dashboards and Gemini API recommendations.",
+    challenge:
+      "Couples lacked a unified platform to discover and match local wedding vendors by budget, location, and style, while uncleaned vendor seeding broke early recommendation consistency.",
+    architecture:
+      "Full-stack Next.js, TypeScript, and MongoDB application built at NICF with multi-tenant RBAC dashboards (Customer, Vendor, Admin) and Gemini API SDK matchmaking.",
+    outcome:
+      "Awarded A- capstone evaluation and proved that reliable AI products depend on fault-tolerant data schemas and ETL pipelines, catalyzing my full focus on Data Engineering.",
     stack: [
       "Next.js",
       "TypeScript",
@@ -135,6 +166,39 @@ export const PROJECTS: ProjectItem[] = [
     ],
     github: "https://github.com/AbdullahTanveer804/FYP-Wed-Connect",
   },
+];
+
+export const MARQUEE_DOMAINS: string[] = [
+  "Textile Manufacturing",
+  "Industrial Engineering",
+  "Enterprise ERPNext",
+  "ETL & Data Pipelines",
+  "Operations Research (RPW)",
+  "Relational Modeling (3NF)",
+  "PDF & BOM Automation",
+  "Nonprofit IT Governance",
+  "Banking & Sales BI",
+  "Global Remote Analytics",
+  "AI Marketplace Systems",
+];
+
+export const MARQUEE_TOOLS: string[] = [
+  "Python",
+  "SQL",
+  "MariaDB",
+  "PostgreSQL",
+  "Supabase",
+  "FastAPI",
+  "Flask",
+  "Pandas",
+  "NumPy",
+  "Streamlit",
+  "openpyxl",
+  "Power BI (DAX)",
+  "Google Looker Studio",
+  "Next.js",
+  "TypeScript",
+  "Git & GitHub",
 ];
 
 export const EXPERIENCES: ExperienceItem[] = [

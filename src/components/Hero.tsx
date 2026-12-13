@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { ArrowRight, Check, Copy, FileText } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Check, Copy } from "lucide-react";
 import { IMPACT_METRICS, PROFILE } from "@/data/profile";
 
 const Hero = () => {
@@ -18,114 +18,96 @@ const Hero = () => {
     }
   };
 
-  const focusBadges = [
-    "Industrial Automation",
-    "ETL & Data Pipelines",
-    "ERP & BI Systems",
-  ];
-
   return (
-    <section
-      id="home"
-      className="hero-ambient pt-28 pb-16 sm:pt-36 sm:pb-20 border-b border-border/60"
-    >
-      <div className="container max-w-6xl mx-auto px-4 sm:px-6">
-        <div className="grid lg:grid-cols-[1fr_auto] gap-10 lg:gap-14 items-center">
-          <div className="motion-fade max-w-2xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-border bg-card/80 text-xs font-mono text-muted-foreground mb-6">
-              <span
-                className="w-2 h-2 rounded-full bg-accent"
-                aria-hidden="true"
-              />
-              <span>{PROFILE.role} · Faisalabad, Pakistan</span>
+    <section id="home" className="pt-20 bg-paper">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-12 sm:pt-10 sm:pb-16">
+        <div className="grid lg:grid-cols-12 items-stretch">
+          <div className="lg:col-span-5 relative min-h-[340px] sm:min-h-[440px] lg:min-h-[540px] rounded-t-2xl lg:rounded-l-2xl lg:rounded-tr-none overflow-hidden bg-[#DCE8E6] border border-[#C5D0C8]">
+            <Image
+              src="/profile-pic.jpg"
+              alt={PROFILE.name}
+              fill
+              sizes="(max-width: 1024px) 100vw, 42vw"
+              priority
+              className="object-cover object-top"
+            />
+          </div>
+
+          <div className="lg:col-span-7 bg-sage rounded-b-2xl lg:rounded-r-2xl lg:rounded-bl-none border border-[#B0CECC] border-t-0 lg:border-t lg:border-l-0 p-7 sm:p-11 lg:p-14 flex flex-col justify-between">
+            <div>
+              <p className="font-mono text-[11px] uppercase tracking-[0.15em] text-ocean">
+                {PROFILE.role} · Faisalabad, Pakistan
+              </p>
+
+              <h1 className="font-display text-4xl sm:text-6xl lg:text-[64px] font-medium tracking-[-0.045em] leading-[0.96] text-ink mt-5 mb-6">
+                {PROFILE.name}
+              </h1>
+
+              <p className="text-base sm:text-[17px] text-ink/85 leading-[1.7] max-w-[48ch]">
+                {PROFILE.tagline}
+              </p>
             </div>
 
-            <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-foreground leading-[1.08] mb-5">
-              {PROFILE.name}
-            </h1>
-
-            <p className="text-base sm:text-lg text-muted-foreground leading-relaxed mb-6 max-w-xl">
-              {PROFILE.tagline}
-            </p>
-
-            <div className="flex flex-wrap gap-2 mb-8">
-              {focusBadges.map((badge) => (
-                <span
-                  key={badge}
-                  className="px-3 py-1 rounded-md border border-border bg-secondary/70 text-foreground/90 text-xs font-mono"
-                >
-                  {badge}
-                </span>
-              ))}
-            </div>
-
-            <div className="flex flex-wrap items-center gap-3">
+            <div className="mt-10 pt-6 border-t border-ink/15 flex flex-wrap items-center gap-x-8 gap-y-4">
               <a
-                href="#projects"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90 transition-colors"
+                href="#work"
+                className="inline-flex items-center gap-6 hover:gap-10 transition-all duration-300 border-b border-ink pb-1.5 text-sm font-medium text-ink"
               >
-                Explore Selected Work
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                <span>Selected work</span>
+                <ArrowDown className="h-4 w-4" aria-hidden="true" />
               </a>
 
               <a
                 href={PROFILE.resumeUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-md border border-border bg-card text-foreground text-sm font-medium hover:border-primary/50 hover:bg-secondary/60 transition-colors"
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-ocean hover:text-cta transition-colors"
               >
-                <FileText className="h-4 w-4 text-primary" aria-hidden="true" />
-                Download CV
+                <span>Download CV</span>
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </a>
 
               <button
                 type="button"
                 onClick={handleCopyEmail}
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-md border border-border/70 bg-transparent text-muted-foreground text-sm hover:text-foreground hover:border-border transition-colors"
+                className="inline-flex items-center gap-1.5 text-xs font-mono text-ink/75 hover:text-ink transition-colors"
               >
                 {copied ? (
                   <>
                     <Check
-                      className="h-4 w-4 text-accent"
+                      className="h-3.5 w-3.5 text-ocean"
                       aria-hidden="true"
                     />
-                    <span className="text-accent">Email copied</span>
+                    <span className="text-ocean font-medium">
+                      Email copied
+                    </span>
                   </>
                 ) : (
                   <>
-                    <Copy className="h-4 w-4" aria-hidden="true" />
+                    <Copy className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>{PROFILE.email}</span>
                   </>
                 )}
               </button>
             </div>
           </div>
-
-          <div className="justify-self-start lg:justify-self-end">
-            <div className="relative w-44 h-44 sm:w-56 sm:h-56 lg:w-72 lg:h-72 rounded-2xl overflow-hidden border border-border bg-card shadow-lg">
-              <Image
-                src="/profile-pic.jpg"
-                alt={PROFILE.name}
-                width={320}
-                height={320}
-                priority
-                className="w-full h-full object-cover"
-              />
-            </div>
-          </div>
         </div>
+      </div>
 
-        <div className="mt-14 pt-8 border-t border-border/70 grid grid-cols-2 lg:grid-cols-4 gap-6">
-          {IMPACT_METRICS.map((metric) => (
-            <div key={metric.label} className="space-y-1">
-              <p className="font-mono text-[15px] sm:text-xl font-semibold text-foreground tracking-tight whitespace-nowrap">
-                {metric.value}
-              </p>
-              <p className="text-xs sm:text-sm text-muted-foreground">
-                {metric.label}
-              </p>
-            </div>
-          ))}
+      <div className="bg-surface border-y border-[#DCE4DF]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 lg:divide-x divide-[#DCE4DF]">
+            {IMPACT_METRICS.map((metric) => (
+              <div key={metric.label} className="py-6 px-3 sm:px-6 first:pl-0">
+                <p className="font-display text-lg sm:text-2xl font-semibold tracking-tight text-ink whitespace-nowrap">
+                  {metric.value}
+                </p>
+                <p className="text-xs sm:text-sm text-ink-muted mt-1">
+                  {metric.label}
+                </p>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>

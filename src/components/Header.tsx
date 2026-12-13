@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import { Menu, X, FileText, Github, Linkedin } from "lucide-react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
 import { NAV_ITEMS, PROFILE } from "@/data/profile";
 
 const Header = () => {
@@ -11,7 +11,7 @@ const Header = () => {
 
   useEffect(() => {
     const onScroll = () => {
-      setIsScrolled(window.scrollY > 24);
+      setIsScrolled(window.scrollY > 18);
     };
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -21,73 +21,53 @@ const Header = () => {
     <header
       className={`fixed top-0 inset-x-0 z-50 transition-colors duration-200 ${
         isScrolled
-          ? "bg-background/85 backdrop-blur-md border-b border-border/80"
-          : "bg-transparent"
+          ? "bg-paper/90 backdrop-blur-md border-b border-[#DCE4DF]"
+          : "bg-paper/60 backdrop-blur-sm"
       }`}
     >
-      <div className="container max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-6">
         <Link
           href="/"
-          className="font-display text-base sm:text-lg font-semibold tracking-tight text-foreground hover:text-primary transition-colors flex items-center gap-2"
+          aria-label={PROFILE.name}
+          className="font-display text-[22px] sm:text-[25px] font-bold tracking-[-0.06em] leading-[0.82] text-ink inline-flex flex-col hover:opacity-80 transition-opacity"
         >
-          <span>{PROFILE.shortName}</span>
-          <span
-            className="w-1.5 h-1.5 rounded-full bg-primary"
-            aria-hidden="true"
-          />
+          <span>abdullah</span>
+          <span className="pl-3">
+            tanveer<span className="text-cta">.</span>
+          </span>
         </Link>
 
         <nav
           aria-label="Primary"
-          className="hidden md:flex items-center gap-7 text-sm"
+          className="hidden md:flex items-center gap-8 text-sm font-medium"
         >
           {NAV_ITEMS.map((item) => (
             <a
               key={item.href}
               href={item.href}
-              className="text-muted-foreground hover:text-foreground transition-colors py-1"
+              className="text-ink-muted hover:text-ink hover:underline underline-offset-[6px] decoration-ink/40 transition-colors py-1"
             >
               {item.label}
             </a>
           ))}
         </nav>
 
-        <div className="hidden md:flex items-center gap-3">
+        <div className="hidden md:flex items-center">
           <a
-            href={PROFILE.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="GitHub profile"
-            className="p-2 text-muted-foreground hover:text-foreground rounded-md transition-colors"
+            href="#contact"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[5px] bg-cta text-white text-sm font-medium hover:bg-[#E85A26] transition-colors"
           >
-            <Github className="h-4 w-4" aria-hidden="true" />
-          </a>
-          <a
-            href={PROFILE.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="LinkedIn profile"
-            className="p-2 text-muted-foreground hover:text-foreground rounded-md transition-colors"
-          >
-            <Linkedin className="h-4 w-4" aria-hidden="true" />
-          </a>
-          <a
-            href={PROFILE.resumeUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-md bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90 transition-colors"
-          >
-            <FileText className="h-3.5 w-3.5" aria-hidden="true" />
-            Resume
+            Contact
+            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
           </a>
         </div>
 
         <button
           type="button"
-          className="md:hidden p-2 -mr-2 text-foreground rounded-md hover:bg-secondary/70 transition-colors"
+          className="md:hidden p-2.5 rounded-[5px] border border-[#C5D0C8] bg-surface text-ink hover:border-ink transition-colors"
           onClick={() => setIsMobileMenuOpen((prev) => !prev)}
           aria-expanded={isMobileMenuOpen}
-          aria-controls="mobile-navigation"
+          aria-controls="mobile-nav"
           aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
         >
           {isMobileMenuOpen ? (
@@ -100,53 +80,31 @@ const Header = () => {
 
       {isMobileMenuOpen && (
         <div
-          id="mobile-navigation"
-          className="md:hidden bg-background/95 backdrop-blur-lg border-b border-border"
+          id="mobile-nav"
+          className="md:hidden bg-surface border-b border-[#DCE4DF]"
         >
-          <div className="container max-w-6xl mx-auto px-4 py-4">
+          <div className="max-w-7xl mx-auto px-4 py-5 space-y-4">
             <nav aria-label="Mobile" className="flex flex-col gap-1">
               {NAV_ITEMS.map((item) => (
                 <a
                   key={item.href}
                   href={item.href}
                   onClick={() => setIsMobileMenuOpen(false)}
-                  className="py-2.5 px-3 rounded-md text-base text-muted-foreground hover:text-foreground hover:bg-secondary/60 transition-colors"
+                  className="py-2.5 px-3 rounded-[5px] text-base font-medium text-ink-muted hover:text-ink hover:bg-card-muted transition-colors"
                 >
                   {item.label}
                 </a>
               ))}
             </nav>
 
-            <div className="mt-4 pt-4 border-t border-border flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <a
-                  href={PROFILE.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="GitHub profile"
-                  className="p-2 text-muted-foreground hover:text-foreground rounded-md hover:bg-secondary/60 transition-colors"
-                >
-                  <Github className="h-5 w-5" aria-hidden="true" />
-                </a>
-                <a
-                  href={PROFILE.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="LinkedIn profile"
-                  className="p-2 text-muted-foreground hover:text-foreground rounded-md hover:bg-secondary/60 transition-colors"
-                >
-                  <Linkedin className="h-5 w-5" aria-hidden="true" />
-                </a>
-              </div>
+            <div className="pt-4 border-t border-[#DCE4DF]">
               <a
-                href={PROFILE.resumeUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+                href="#contact"
                 onClick={() => setIsMobileMenuOpen(false)}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-md bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90 transition-colors"
+                className="inline-flex items-center justify-center gap-1.5 w-full px-4 py-2.5 rounded-[5px] bg-cta text-white text-sm font-medium hover:bg-[#E85A26] transition-colors"
               >
-                <FileText className="h-4 w-4" aria-hidden="true" />
-                Resume
+                Contact
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </a>
             </div>
           </div>
