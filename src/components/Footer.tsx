@@ -1,26 +1,13 @@
 "use client";
 
-import { Button } from "@/components/ui/button";
-import { Github, Linkedin, Mail, ArrowUp, Download } from "lucide-react";
-import Link from "next/link";
+import { ArrowUp, FileText, Github, Linkedin, Mail } from "lucide-react";
+import { NAV_ITEMS, PROFILE } from "@/data/profile";
 
 const Footer = () => {
   const socialLinks = [
-    {
-      href: "https://github.com/AbdullahTanveer804",
-      icon: Github,
-      label: "GitHub",
-    },
-    {
-      href: "https://linkedin.com/in/muhammad-abdullah-tanveer",
-      icon: Linkedin,
-      label: "LinkedIn",
-    },
-    {
-      href: "mailto:abdullahdev804@gmail.com",
-      icon: Mail,
-      label: "Email",
-    },
+    { href: PROFILE.github, icon: Github, label: "GitHub" },
+    { href: PROFILE.linkedin, icon: Linkedin, label: "LinkedIn" },
+    { href: `mailto:${PROFILE.email}`, icon: Mail, label: "Email" },
   ];
 
   const scrollToTop = () => {
@@ -28,133 +15,99 @@ const Footer = () => {
   };
 
   return (
-    <footer className="bg-secondary/20 border-t border-border">
-      <div className="container mx-auto px-4 py-12">
-        <div className="max-w-6xl mx-auto">
-          {/* Main Footer Content */}
-          <div className="flex flex-col md:flex-row md:justify-between gap-8 mb-8">
-            {/* Brand Section */}
-            <div className="space-y-4">
-              <h3 className="text-xl font-bold text-gradient">
-                Muhammad Abdullah Tanveer
-              </h3>
-              <p className="text-muted-foreground leading-relaxed">
-                Computer Scientist building intelligent solutions
-              </p>
-              <span className="text-muted-foreground leading-relaxed">
-                with web technologies, AI, and data analytics.
-              </span>
-              <div className="flex items-center gap-3">
-                {socialLinks.map((link) => (
-                  <a
-                    key={link.href}
-                    href={link.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="p-2 bg-secondary/50 hover:bg-primary/20 text-muted-foreground hover:text-primary rounded-lg transition-smooth hover-lift"
-                    aria-label={link.label}
-                  >
-                    <link.icon className="h-5 w-5" />
-                  </a>
-                ))}
-              </div>
-            </div>
-
-            {/* Quick Links */}
-            <div className="space-y-4">
-              <h4 className="text-lg font-semibold">Quick Links</h4>
-              <nav className="flex flex-col space-y-2">
-                {["About", "Projects", "Experience", "Skills", "Contact"].map(
-                  (item) => (
-                    <button
-                      key={item}
-                      onClick={() => {
-                        const element = document.querySelector(
-                          `#${item.toLowerCase()}`
-                        );
-                        if (element) {
-                          element.scrollIntoView({ behavior: "smooth" });
-                        }
-                      }}
-                      className="text-left text-muted-foreground hover:text-primary transition-smooth"
-                    >
-                      {item}
-                    </button>
-                  )
-                )}
-              </nav>
-            </div>
-
-            {/* Contact Info */}
-            <div className="space-y-4 ">
-              <h4 className="text-lg font-semibold">Get In Touch</h4>
-              <div className="space-y-3">
-                <div>
-                  <p className="text-sm text-muted-foreground">Email</p>
-                  <a
-                    href="mailto:abdullahdev804@gmail.com"
-                    className="text-foreground hover:text-primary transition-smooth"
-                  >
-                    abdullahdev804@gmail.com
-                  </a>
-                </div>
-                <div>
-                  <p className="text-sm text-muted-foreground">Status</p>
-                  <p className="text-green-400 text-sm">
-                    🟢 Available for opportunities
-                  </p>
-                </div>
-                <Button
-                  size="sm"
-                  variant="outline"
-                  className="btn-secondary mt-3"
-                  asChild
+    <footer className="relative bg-card/40 border-t border-border">
+      <div className="container max-w-6xl mx-auto px-4 sm:px-6 py-12">
+        <div className="grid md:grid-cols-[1.4fr_0.8fr_1fr] gap-8 pb-10 border-b border-border/70">
+          <div className="space-y-3">
+            <h3 className="font-display text-lg font-semibold text-foreground">
+              {PROFILE.name}
+            </h3>
+            <p className="text-sm text-muted-foreground max-w-sm leading-relaxed">
+              {PROFILE.role} building reliable industrial data pipelines,
+              automation tools, and enterprise ERP systems.
+            </p>
+            <div className="flex items-center gap-2 pt-1">
+              {socialLinks.map((link) => (
+                <a
+                  key={link.label}
+                  href={link.href}
+                  target={link.label === "Email" ? undefined : "_blank"}
+                  rel={
+                    link.label === "Email" ? undefined : "noopener noreferrer"
+                  }
+                  aria-label={link.label}
+                  className="p-2 rounded-md border border-border bg-secondary/40 text-muted-foreground hover:text-foreground hover:border-primary/40 transition-colors"
                 >
-                  <a href="#" target="_blank" rel="noopener noreferrer">
-                    <Download className="h-4 w-4 mr-2" />
-                    <Link href={"abdullah-resume.pdf"}>Resume</Link>
-                  </a>
-                </Button>
-              </div>
+                  <link.icon className="h-4 w-4" aria-hidden="true" />
+                </a>
+              ))}
             </div>
           </div>
 
-          {/* Bottom Section */}
-          <div className="border-t border-border pt-8">
-            <div className="flex flex-col md:flex-row justify-between items-center gap-4">
-              {/* Copyright */}
-              <p className="text-sm text-muted-foreground">
-                © 2025 Muhammad Abdullah Tanveer — All rights reserved
-              </p>
+          <div className="space-y-3">
+            <h4 className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
+              Navigation
+            </h4>
+            <nav aria-label="Footer" className="flex flex-col space-y-2 text-sm">
+              {NAV_ITEMS.map((item) => (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  className="text-muted-foreground hover:text-foreground transition-colors w-fit"
+                >
+                  {item.label}
+                </a>
+              ))}
+            </nav>
+          </div>
 
-              {/* Built With */}
-              <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                <span>Built with</span>
-                <span className="text-primary">Next.js</span>
-                <span>•</span>
-               
-                <span className="text-accent">TypeScript</span>
-                <span>•</span>
-                <span className="text-primary">Tailwind CSS</span>
-              </div>
-
-              {/* Scroll to Top */}
-              <Button
-                size="sm"
-                variant="outline"
-                onClick={scrollToTop}
-                className="btn-secondary hover-lift"
-                aria-label="Scroll to top"
+          <div className="space-y-3">
+            <h4 className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
+              Direct Contact
+            </h4>
+            <div className="space-y-2 text-sm">
+              <a
+                href={`mailto:${PROFILE.email}`}
+                className="block text-foreground hover:text-primary transition-colors"
               >
-                <ArrowUp className="h-4 w-4" />
-              </Button>
+                {PROFILE.email}
+              </a>
+              <p className="text-xs text-accent flex items-center gap-2">
+                <span
+                  className="w-2 h-2 rounded-full bg-accent"
+                  aria-hidden="true"
+                />
+                {PROFILE.availability}
+              </p>
+              <a
+                href={PROFILE.resumeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 mt-2 px-3 py-1.5 rounded-md border border-border bg-secondary/60 text-xs font-medium text-foreground hover:border-primary/40 transition-colors"
+              >
+                <FileText className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
+                Download CV
+              </a>
             </div>
           </div>
         </div>
-      </div>
 
-      {/* Background Effects */}
-      <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-primary/50 to-transparent"></div>
+        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <p className="text-xs text-muted-foreground">
+            © 2026 {PROFILE.name}. All rights reserved.
+          </p>
+
+          <button
+            type="button"
+            onClick={scrollToTop}
+            aria-label="Scroll to top"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-border bg-card text-xs text-muted-foreground hover:text-foreground hover:border-primary/40 transition-colors"
+          >
+            Back to top
+            <ArrowUp className="h-3.5 w-3.5" aria-hidden="true" />
+          </button>
+        </div>
+      </div>
     </footer>
   );
 };

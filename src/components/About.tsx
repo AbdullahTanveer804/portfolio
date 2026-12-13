@@ -1,230 +1,106 @@
-"use client";
-import {
-  Code,
-  Database,
-  Brain,
-  Target,
-  GraduationCap,
-  MapPin,
-  Phone,
-  MapIcon,
-} from "lucide-react";
-import { Card } from "./ui/card";
-import Link from "next/link";
+import { Cpu, Database, Layers, MapPin, Phone } from "lucide-react";
+import { PROFILE } from "@/data/profile";
 
 const About = () => {
-  const highlights = [
+  const pillars = [
     {
-      icon: Code,
-      title: "Full-Stack Developer",
+      icon: Cpu,
+      title: "Industrial Automation & Optimization",
       description:
-        "Building web applications with Next.js, React, Typescript, MongoDB, and modern tech stack",
-    },
-    {
-      icon: Brain,
-      title: "AI Explorer",
-      description:
-        "Exploring Agentic AI, Generative AI, LLMs, and building intelligent solutions",
+        "Translating factory floor workflows, SAM constraints, and BOM demand into Python heuristic engines and FastAPI/Streamlit tools.",
     },
     {
       icon: Database,
-      title: "Data Enthusiast",
+      title: "Data Engineering & ETL",
       description:
-        "Aspiring Data Engineer with focus on Data pipelines creation, analytics and visualization",
+        "Designing normalized relational schemas (PostgreSQL, MariaDB) and automated Python deduplication, validation, and seeding pipelines.",
+    },
+    {
+      icon: Layers,
+      title: "BI, ERP & Full-Stack Systems",
+      description:
+        "Co-leading ERPNext deployments, Power BI DAX modeling, and Next.js + TypeScript web interfaces backed by structured data.",
     },
   ];
 
-  const currentLearning = [
-    "OpenAI Agents SDK",
-    "CrewAI",
-    "LangChain",
-    "Python",
-    "R",
-    "Data Warehousing",
-    "Data Analysis",
-    "ETL/ELT",
-    "Data Visualization",
-  ];
-
   return (
-    <section id="about" className="py-20 bg-background">
-      <div className="container mx-auto px-4">
-        <div className="max-w-6xl mx-auto">
-          {/* Section Header */}
-          <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold mb-6">
-              About <span className="text-gradient">Me</span>
-            </h2>
-            <div className="w-20 h-1 bg-gradient-to-r from-primary to-accent mx-auto mb-8"></div>
-          </div>
+    <section
+      id="about"
+      className="py-20 sm:py-24 bg-background border-b border-border/60"
+    >
+      <div className="container max-w-6xl mx-auto px-4 sm:px-6">
+        <div className="max-w-2xl mb-12">
+          <p className="font-mono text-xs uppercase tracking-widest text-primary mb-3">
+            Background
+          </p>
+          <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-foreground">
+            From Full-Stack Apps to Industrial Data Engineering
+          </h2>
+        </div>
 
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            {/* Left Column - Text Content */}
-            <div className="space-y-6">
-              <div className="space-y-4">
-                <p className="text-lg text-foreground/90 leading-relaxed">
-                  A 23-year-old
-                  <span className="text-primary font-semibold">
-                    {" "}
-                    Computer Scientist
-                  </span>{" "}
-                  and emerging
-                  <span className="text-primary font-semibold">
-                    {" "}
-                    Data Engineer
-                  </span>{" "}
-                  with
-                  <span className="text-primary font-semibold">
-                    {" "}
-                    1.5 years of experience,
-                  </span>{" "}
-                  specialize in full-stack development using
-                  <span className="text-accent font-semibold">
-                    {" "}
-                    Next.js, React, TypeScript, MongoDB, & RESTful APIs,
-                  </span>{" "}
-                  and actively explore the intersection of AI and data
-                  engineering through real world projects and tools.
-                </p>
+        <div className="grid lg:grid-cols-[1.15fr_0.85fr] gap-10 lg:gap-14 items-start">
+          <div className="space-y-5 text-base text-muted-foreground leading-relaxed">
+            <p>
+              I graduated with a BS in Computer Science from Government College
+              University Faisalabad (GCUF). During my final semester, working out
+              of the National Incubation Center Faisalabad (NICF) while building
+              Wed-Connect taught me that AI applications are only as reliable as
+              the schemas and ingestion pipelines underneath them.
+            </p>
+            <p>
+              After completing intensive SQL data engineering coursework and
+              leading remote international analytics cohorts across 40,000+
+              records, I joined Huqas Apparel Pvt Ltd as the organization&apos;s
+              first and sole Data &amp; Automation Engineer.
+            </p>
+            <p>
+              Today, I build optimization engines, automated Tech Pack BOM
+              parsers, and ERPNext/MariaDB migration pipelines used daily by
+              factory management and industrial engineers, while serving as
+              Technology Adviser at Afkare Khalq Foundation (AKF).
+            </p>
 
-                <p className="text-lg text-foreground/90 leading-relaxed">
-                  Currently, I’m upskilling in{" "}
-                  <span className="text-accent font-semibold">
-                    Agentic AI and Generative AI
-                  </span>{" "}
-                  as part of the{" "}
-                  <span className="text-accent font-semibold underline">
-                    <Link href={"https://www.piaic.org/"}>
-                      PIAIC GenAI Stack,
-                    </Link>
-                  </span>{" "}
-                  building intelligent systems using{" "}
-                  <span className="text-accent font-semibold">
-                    OpenAI Agents SDK, LangChain, CrewAI, & LLMs.
-                  </span>{" "}
-                  These projects involve prompt engineering and multi-agent
-                  logic to create smart, context aware applications.
-                </p>
-
-                <p className="text-lg text-foreground/90 leading-relaxed">
-                  Alongside AI, I’m pursuing the
-                  <span className="text-primary font-semibold underline">
-                    {" "}
-                    <Link
-                      href={
-                        "https://www.coursera.org/professional-certificates/google-data-analytics?utm_medium=sem&utm_source=gg&utm_campaign=b2c_apac_google-data-analytics_google_ftcof_professional-certificates_cx_dr_bau_gg_pmax_pr_s2-v2_en_m_hyb_25-05_x&campaignid=22576909573&adgroupid=&device=c&keyword=&matchtype=&network=x&devicemodel=&creativeid=&assetgroupid=6577056523&targetid=&extensionid=&placement=&gad_source=1&gad_campaignid=22566925365&gbraid=0AAAAADdKX6ZmRwp9tO57iC5loh3TebJ5x&gclid=Cj0KCQjws4fEBhD-ARIsACC3d2_qUwGSPv-6D5flf3OZXcDrAzB-2rViabrKkV3IyMAFvTfIfR_4osoaAsBpEALw_wcB"
-                      }
-                    >
-                      Google Data Analytics Professional Certificate,
-                    </Link>
-                  </span>{" "}
-                  where I’m strengthening my skills in{" "}
-                  <span className="text-accent font-semibold">
-                    SQL, data analysis, wrangling, visualization
-                  </span>{" "}
-                  and{" "}
-                  <span className="text-accent font-semibold">
-                    pipeline creation
-                  </span>{" "}
-                  all aligned with my long term goal of becoming a
-                  <span className="text-primary font-semibold">
-                    {" "}
-                    Data Engineer
-                  </span>
-                  .
-                </p>
-
-                <p className="text-lg text-foreground/90 leading-relaxed">
-                  From deploying full-stack apps to building AI-powered
-                  workflows and data pipelines, I combine strong software
-                  engineering fundamentals with a data first mindset. My
-                  academic foundation in Computer Science and project-based
-                  learning across web, AI, and data help me bridge the gap
-                  between complex systems and real world impact.
-                </p>
-
-                <p className="text-lg text-foreground/90 leading-relaxed">
-                  I’m also preparing to pursue a{" "}
-                  <span className="text-primary font-semibold">
-                    Master’s in Germany
-                  </span>{" "}
-                  in{" "}
-                  <span className="text-primary font-semibold">
-                    Computer Science or Data Engineering,
-                  </span>{" "}
-                  with a focused ambition to contribute to the future of
-                  <span className="text-accent font-semibold">
-                    {" "}
-                    AI, big data,
-                  </span>{" "}
-                  and{" "}
-                  <span className="text-accent font-semibold">
-                    intelligent infrastructure.
-                  </span>
-                </p>
+            <div className="pt-4 grid sm:grid-cols-2 gap-3">
+              <div className="flex items-center gap-3 p-3.5 rounded-lg border border-border bg-card">
+                <MapPin
+                  className="h-4 w-4 text-primary shrink-0"
+                  aria-hidden="true"
+                />
+                <span className="text-sm text-foreground">
+                  {PROFILE.location}
+                </span>
+              </div>
+              <div className="flex items-center gap-3 p-3.5 rounded-lg border border-border bg-card">
+                <Phone
+                  className="h-4 w-4 text-primary shrink-0"
+                  aria-hidden="true"
+                />
+                <span className="text-sm text-foreground font-mono">
+                  {PROFILE.phone}
+                </span>
               </div>
             </div>
+          </div>
 
-            {/* Right Column - Highlights Cards */}
-            <div className="space-y-6">
-              {highlights.map((highlight, index) => (
-                <Card
-                  key={index}
-                  className="card-gradient p-6 hover-lift hover-glow transition-smooth"
-                  style={{ animationDelay: `${index * 0.1}s` }}
-                >
-                  <div className="flex items-start gap-4">
-                    <div className="p-3 bg-primary/20 rounded-lg">
-                      <highlight.icon className="h-6 w-6 text-primary" />
-                    </div>
-                    <div>
-                      <h3 className="text-xl font-semibold mb-2">
-                        {highlight.title}
-                      </h3>
-                      <p className="text-muted-foreground leading-relaxed">
-                        {highlight.description}
-                      </p>
-                    </div>
-                  </div>
-                </Card>
-              ))}
-              <div className="bg-primary/10 border border-primary/20 rounded-lg p-4">
-                <div className="flex items-center gap-3 mb-2">
-                  <Phone className="h-5 w-5 text-primary" />
-                  <span className="font-semibold text-primary">Phone</span>
-                  <p className="text-foreground/90 px-2">+92 322 603 9903</p>
+          <div className="space-y-4">
+            {pillars.map((pillar) => (
+              <div
+                key={pillar.title}
+                className="rounded-xl border border-border bg-card p-5 flex items-start gap-4"
+              >
+                <div className="p-2.5 rounded-lg bg-primary/10 text-primary shrink-0">
+                  <pillar.icon className="h-5 w-5" aria-hidden="true" />
                 </div>
-              </div>
-
-              {/* Current Projects */}
-              <div className="bg-accent/10 border border-accent/20 rounded-lg p-4">
-                <div className="flex items-center gap-3 mb-2">
-                  <MapPin className="h-5 w-5 text-accent" />
-                  <span className="font-semibold text-accent">Location</span>
-                  <p className="text-foreground/90">
-                    Faisalabad, Pubjab Pakistan
+                <div>
+                  <h3 className="font-display text-base font-semibold text-foreground mb-1">
+                    {pillar.title}
+                  </h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed">
+                    {pillar.description}
                   </p>
                 </div>
               </div>
-            </div>
-          </div>
-
-          {/* Now Learning Section */}
-          <div className="mt-16">
-            <h3 className="text-2xl font-bold text-center mb-8">
-              Currently <span className="text-gradient">Learning</span>
-            </h3>
-            <div className="flex flex-wrap justify-center gap-3">
-              {currentLearning.map((tech, index) => (
-                <span
-                  key={index}
-                  className="px-4 py-2 bg-secondary/50 text-accent rounded-lg border border-border hover:bg-secondary/70 transition-smooth text-sm"
-                  style={{ animationDelay: `${index * 0.05}s` }}
-                >
-                  {tech}
-                </span>
-              ))}
-            </div>
+            ))}
           </div>
         </div>
       </div>

@@ -1,175 +1,157 @@
 "use client";
+
 import { useState, useEffect } from "react";
-import { Button } from "@/components/ui/button";
-import { Menu, X, Download, Github, Linkedin, Mail } from "lucide-react";
 import Link from "next/link";
+import { Menu, X, FileText, Github, Linkedin } from "lucide-react";
+import { NAV_ITEMS, PROFILE } from "@/data/profile";
 
 const Header = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
+    const onScroll = () => {
+      setIsScrolled(window.scrollY > 24);
     };
-
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
-
-  const navItems = [
-    { href: "#home", label: "Home" },
-    { href: "#about", label: "About" },
-    { href: "#projects", label: "Projects" },
-    { href: "#experience", label: "Experience" },
-    { href: "#skills", label: "Skills" },
-    { href: "#contact", label: "Contact" },
-  ];
-
-  const socialLinks = [
-    {
-      href: "https://github.com/AbdullahTanveer804",
-      icon: Github,
-      label: "GitHub",
-    },
-    {
-      href: "https://linkedin.com/in/muhammad-abdullah-tanveer",
-      icon: Linkedin,
-      label: "LinkedIn",
-    },
-    { href: "mailto:abdullahdev804@gmail.com", icon: Mail, label: "Email" },
-  ];
-
-  const scrollToSection = (href: string) => {
-    const element = document.querySelector(href);
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
-      setIsMobileMenuOpen(false);
-    }
-  };
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+      className={`fixed top-0 inset-x-0 z-50 transition-colors duration-200 ${
         isScrolled
-          ? "bg-background/80 backdrop-blur-md border-b border-border"
+          ? "bg-background/85 backdrop-blur-md border-b border-border/80"
           : "bg-transparent"
       }`}
     >
-      <div className="container mx-auto px-4 py-4">
-        <div className="flex items-center md:justify-around justify-between">
-          {/* Logo */}
-          <div className="text-xl mr-16 font-bold text-gradient">
-            <Link href={"/"}>Portfolio</Link>
-          </div>
+      <div className="container max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+        <Link
+          href="/"
+          className="font-display text-base sm:text-lg font-semibold tracking-tight text-foreground hover:text-primary transition-colors flex items-center gap-2"
+        >
+          <span>{PROFILE.shortName}</span>
+          <span
+            className="w-1.5 h-1.5 rounded-full bg-primary"
+            aria-hidden="true"
+          />
+        </Link>
 
-          {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center space-x-8">
-            {navItems.map((item) => (
-              <button
-                key={item.href}
-                onClick={() => scrollToSection(item.href)}
-                className="text-muted-foreground hover:text-primary transition-smooth"
-              >
-                {item.label}
-              </button>
-            ))}
-          </nav>
+        <nav
+          aria-label="Primary"
+          className="hidden md:flex items-center gap-7 text-sm"
+        >
+          {NAV_ITEMS.map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              className="text-muted-foreground hover:text-foreground transition-colors py-1"
+            >
+              {item.label}
+            </a>
+          ))}
+        </nav>
 
-          {/* Desktop Social Links & Resume */}
-          <div className="hidden md:flex items-center space-x-4">
-            {socialLinks.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-muted-foreground hover:text-primary transition-smooth"
-                aria-label={link.label}
-              >
-                <link.icon className="h-5 w-5" />
-              </a>
-            ))}
-            <Button size="sm" className="btn-primary" asChild>
-              <a href="/abdullah-resume.pdf" target="_blank" rel="Resume">
-                <Download className="h-4 w-4 mr-2" />
-                Resume
-              </a>
-            </Button>
-          </div>
-
-          {/* Mobile Menu Button */}
-          <button
-            className="md:hidden text-foreground"
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            aria-label="Toggle mobile menu"
+        <div className="hidden md:flex items-center gap-3">
+          <a
+            href={PROFILE.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub profile"
+            className="p-2 text-muted-foreground hover:text-foreground rounded-md transition-colors"
           >
-            {isMobileMenuOpen ? (
-              <X className="h-6 w-6" />
-            ) : (
-              <Menu className="h-6 w-6" />
-            )}
-          </button>
+            <Github className="h-4 w-4" aria-hidden="true" />
+          </a>
+          <a
+            href={PROFILE.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn profile"
+            className="p-2 text-muted-foreground hover:text-foreground rounded-md transition-colors"
+          >
+            <Linkedin className="h-4 w-4" aria-hidden="true" />
+          </a>
+          <a
+            href={PROFILE.resumeUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-md bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90 transition-colors"
+          >
+            <FileText className="h-3.5 w-3.5" aria-hidden="true" />
+            Resume
+          </a>
         </div>
 
-        {/* Mobile Menu */}
-        {isMobileMenuOpen && (
-          <div className="md:hidden fixed inset-x-0 top-[73px] animate-slide-down">
-            <div className="bg-background/95 backdrop-blur-lg border-y border-border shadow-lg">
-              <div className="container mx-auto px-4">
-                <nav className="flex flex-col py-4">
-                  {navItems.map((item, index) => (
-                    <button
-                      key={item.href}
-                      onClick={() => scrollToSection(item.href)}
-                      className={`
-                        py-3 px-4 text-left text-lg font-medium
-                        text-muted-foreground hover:text-primary 
-                        hover:bg-accent/50 rounded-lg transition-all
-                        ${index !== 0 ? 'mt-2' : ''}
-                      `}
-                    >
-                      {item.label}
-                    </button>
-                  ))}
-                  
-                  {/* Social Links & Resume */}
-                  <div className="mt-6 pt-6 border-t border-border/50">
-                    <div className="flex items-center justify-between px-4">
-                      <div className="flex items-center space-x-6">
-                        {socialLinks.map((link) => (
-                          <a
-                            key={link.href}
-                            href={link.href}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="p-2 text-muted-foreground hover:text-primary 
-                                     hover:bg-accent/50 rounded-lg transition-all"
-                            aria-label={link.label}
-                          >
-                            <link.icon className="h-6 w-6" />
-                          </a>
-                        ))}
-                      </div>
-                      <Button size="sm" className="btn-primary" asChild>
-                        <a 
-                          href="/abdullah-resume.pdf" 
-                          target="_blank" 
-                          rel="noopener noreferrer"
-                          className="px-6"
-                        >
-                          <Download className="h-4 w-4 mr-2" />
-                          Resume
-                        </a>
-                      </Button>
-                    </div>
-                  </div>
-                </nav>
+        <button
+          type="button"
+          className="md:hidden p-2 -mr-2 text-foreground rounded-md hover:bg-secondary/70 transition-colors"
+          onClick={() => setIsMobileMenuOpen((prev) => !prev)}
+          aria-expanded={isMobileMenuOpen}
+          aria-controls="mobile-navigation"
+          aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
+        >
+          {isMobileMenuOpen ? (
+            <X className="h-5 w-5" aria-hidden="true" />
+          ) : (
+            <Menu className="h-5 w-5" aria-hidden="true" />
+          )}
+        </button>
+      </div>
+
+      {isMobileMenuOpen && (
+        <div
+          id="mobile-navigation"
+          className="md:hidden bg-background/95 backdrop-blur-lg border-b border-border"
+        >
+          <div className="container max-w-6xl mx-auto px-4 py-4">
+            <nav aria-label="Mobile" className="flex flex-col gap-1">
+              {NAV_ITEMS.map((item) => (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="py-2.5 px-3 rounded-md text-base text-muted-foreground hover:text-foreground hover:bg-secondary/60 transition-colors"
+                >
+                  {item.label}
+                </a>
+              ))}
+            </nav>
+
+            <div className="mt-4 pt-4 border-t border-border flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <a
+                  href={PROFILE.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="GitHub profile"
+                  className="p-2 text-muted-foreground hover:text-foreground rounded-md hover:bg-secondary/60 transition-colors"
+                >
+                  <Github className="h-5 w-5" aria-hidden="true" />
+                </a>
+                <a
+                  href={PROFILE.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="LinkedIn profile"
+                  className="p-2 text-muted-foreground hover:text-foreground rounded-md hover:bg-secondary/60 transition-colors"
+                >
+                  <Linkedin className="h-5 w-5" aria-hidden="true" />
+                </a>
               </div>
+              <a
+                href={PROFILE.resumeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setIsMobileMenuOpen(false)}
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-md bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90 transition-colors"
+              >
+                <FileText className="h-4 w-4" aria-hidden="true" />
+                Resume
+              </a>
             </div>
           </div>
-        )}
-      </div>
+        </div>
+      )}
     </header>
   );
 };

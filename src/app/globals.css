@@ -1,178 +1,114 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-/* Modern Developer Portfolio Design System */
 
 @layer base {
   :root {
-    /* Dark theme optimized for developer portfolio */
-    --background: 220 13% 9%;
-    --foreground: 220 10% 95%;
+    --background: 222 25% 5%;
+    --foreground: 210 20% 96%;
 
-    --card: 220 13% 11%;
-    --card-foreground: 220 10% 95%;
+    --card: 222 20% 8%;
+    --card-foreground: 210 20% 96%;
 
-    --popover: 220 13% 11%;
-    --popover-foreground: 220 10% 95%;
+    --popover: 222 20% 8%;
+    --popover-foreground: 210 20% 96%;
 
-    --primary: 200 100% 60%;
-    --primary-foreground: 220 13% 9%;
+    --primary: 199 89% 60%;
+    --primary-foreground: 222 25% 5%;
 
-    --secondary: 220 13% 15%;
-    --secondary-foreground: 220 10% 90%;
+    --secondary: 220 18% 12%;
+    --secondary-foreground: 210 18% 90%;
 
-    --muted: 220 13% 15%;
-    --muted-foreground: 220 10% 70%;
+    --muted: 220 18% 12%;
+    --muted-foreground: 215 14% 66%;
 
-    --accent: 200 100% 60%;
-    --accent-foreground: 220 13% 9%;
+    --accent: 160 68% 52%;
+    --accent-foreground: 222 25% 5%;
 
-    --destructive: 0 84% 60%;
-    --destructive-foreground: 220 10% 95%;
+    --destructive: 0 78% 58%;
+    --destructive-foreground: 210 20% 98%;
 
-    --border: 220 13% 20%;
-    --input: 220 13% 15%;
-    --ring: 200 100% 60%;
+    --border: 220 14% 16%;
+    --input: 220 16% 14%;
+    --ring: 199 89% 60%;
 
     --radius: 0.75rem;
-
-    /* Custom design tokens */
-    --gradient-primary: linear-gradient(135deg, hsl(200 100% 60%), hsl(240 100% 70%));
-    --gradient-secondary: linear-gradient(135deg, hsl(220 13% 15%), hsl(220 13% 20%));
-    --gradient-hero: linear-gradient(135deg, hsl(220 13% 9%) 0%, hsl(220 15% 12%) 100%);
-    
-    --glow-primary: 0 0 40px hsl(200 100% 60% / 0.3);
-    --glow-secondary: 0 0 20px hsl(200 100% 60% / 0.1);
-    
-    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    --transition-bounce: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
-
   }
-}
 
-@layer base {
   * {
     @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
   }
 
   body {
     @apply bg-background text-foreground;
     font-feature-settings: "rlig" 1, "calt" 1;
   }
-  
-  /* Smooth scrolling */
-  html {
-    scroll-behavior: smooth;
-  }
-  
-  /* Custom scrollbar */
-  ::-webkit-scrollbar {
-    width: 8px;
-  }
-  
-  ::-webkit-scrollbar-track {
-    background: hsl(var(--background));
-  }
-  
-  ::-webkit-scrollbar-thumb {
-    background: hsl(var(--border));
-    border-radius: 4px;
-  }
-  
-  ::-webkit-scrollbar-thumb:hover {
-    background: hsl(var(--primary));
+
+  :where(a:any-link, button, input, textarea, [tabindex]):focus-visible {
+    outline: 2px solid hsl(var(--primary));
+    outline-offset: 3px;
   }
 }
 
-@layer components {
-  /* Hero section styles */
-  .hero-gradient {
-    background: var(--gradient-hero);
-  }
-  
-  .text-gradient {
-    background: var(--gradient-primary);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-  
-  /* Glow effects */
-  .glow-primary {
-    box-shadow: var(--glow-primary);
-  }
-  
-  .glow-secondary {
-    box-shadow: var(--glow-secondary);
-  }
-  
-  /* Animations */
-  .transition-smooth {
-    transition: var(--transition-smooth);
-  }
-  
-  .transition-bounce {
-    transition: var(--transition-bounce);
-  }
-  
-  /* Hover effects */
-  .hover-lift {
-    @apply transition-smooth hover:scale-105 hover:-translate-y-1;
-  }
-  
-  .hover-glow {
-    @apply transition-smooth hover:glow-secondary;
-  }
-  
-  /* Card styles */
-  .card-gradient {
-    background: var(--gradient-secondary);
-    border: 1px solid hsl(var(--border));
-  }
-  
-  /* Button variants */
-  .btn-primary {
-    @apply bg-primary text-primary-foreground hover:bg-primary/90 transition-smooth;
-    background: var(--gradient-primary);
-  }
-  
-  .btn-secondary {
-    @apply bg-secondary text-secondary-foreground hover:bg-secondary/80 border border-border transition-smooth;
-  }
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 1rem;
+  z-index: 100;
+  padding: 0.625rem 1rem;
+  border-radius: 0.5rem;
+  background: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: top 0.15s ease;
+}
 
-  /* Animation for mobile menu */
-  @keyframes slide-down {
-    from {
-      opacity: 0;
-      transform: translateY(-10px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
+.skip-link:focus {
+  top: 1rem;
+}
 
-  .animate-slide-down {
-    animation: slide-down 0.3s ease-out forwards;
+.hero-ambient {
+  background-color: hsl(var(--background));
+  background-image:
+    radial-gradient(
+      60% 45% at 18% 10%,
+      hsl(199 89% 60% / 0.1),
+      transparent 70%
+    ),
+    radial-gradient(
+      45% 40% at 82% 20%,
+      hsl(160 68% 52% / 0.06),
+      transparent 70%
+    ),
+    linear-gradient(to right, hsl(220 14% 16% / 0.25) 1px, transparent 1px),
+    linear-gradient(to bottom, hsl(220 14% 16% / 0.25) 1px, transparent 1px);
+  background-size: auto, auto, 48px 48px, 48px 48px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .motion-fade {
+    animation: fade-in 0.5s ease-out both;
   }
 }
 
-
-/* Custom Scrollbar */
-.custom-scrollbar::-webkit-scrollbar {
-  width: 8px;
-}
-
-.custom-scrollbar::-webkit-scrollbar-track {
-  background-color: #f1f1f1;
-  border-radius: 10px;
-}
-
-.custom-scrollbar::-webkit-scrollbar-thumb {
-  background-color: #888;
-  border-radius: 10px;
-}
-
-.custom-scrollbar::-webkit-scrollbar-thumb:hover {
-  background-color: #555;
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }

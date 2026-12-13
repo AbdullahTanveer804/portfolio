@@ -1,153 +1,113 @@
-"use client";
-import { Card } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { ExternalLink, Eye, Github } from "lucide-react";
+import { ArrowUpRight, Github, Lock } from "lucide-react";
+import { PROFILE, PROJECTS } from "@/data/profile";
 
 const Projects = () => {
-  const projects = [
-    {
-      name: "Wed Connect",
-      description:
-        "An AI-powered wedding vendor platform, built as a Final Year Project, that connects couples with trusted vendors based on budget, style, location, and unique needs, using smart algorithms & AI to recommend the perfect match for their big day.",
-      techStack: [
-        "Next.js",
-        "React",
-        "Tailwind CSS",
-        "TypeScript",
-        "Google Gemini",
-        "MongoDB",
-        "RESTful APIs",
-      ],
-      github: "https://github.com/AbdullahTanveer804/FYP-Wed-Connect",
-      featured: true,
-    },
-    {
-      name: "GhostNote",
-      description:
-        "A secure platform that allows users to send and receive anonymous messages. It helps people communicate freely without revealing their identity. This is particularly useful for sharing sensitive feedback, honest opinions anonymously.",
-      techStack: [
-        "Next.js",
-        "React",
-        "Tailwind CSS",
-        "TypeScript",
-        "MongoDB",
-        "RESTful APIs",
-      ],
-      github: "https://github.com/AbdullahTanveer804/nextjs-GhostNote",
-      featured: true,
-    },
-    {
-      name: "Music App",
-      description:
-        "MusicApp is an interactive frontend web application designed to provide easy access to music education. It features a curated course catalog and a webinar hub with registration and reminders, all within a smooth, responsive, and visually appealing user interface.",
-      techStack: ["Next.js", "React", "Tailwind CSS", "TypeScript"],
-      github: "https://github.com/AbdullahTanveer804/nextjs_musicapp_frontend",
-      featured: true,
-    },
-  ];
-
   return (
-    <section id="projects" className="py-20 bg-secondary/20">
-      <div className="container mx-auto px-4">
-        <div className="max-w-6xl mx-auto">
-          {/* Section Header */}
-          <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold mb-6">
-              Featured <span className="text-gradient">Projects</span>
-            </h2>
-            <div className="w-20 h-1 bg-gradient-to-r from-primary to-accent mx-auto mb-8"></div>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              Here are some of the projects I've built that showcase my skills
-              in web development, AI integration, and modern tech stacks.
-            </p>
-          </div>
+    <section
+      id="projects"
+      className="py-20 sm:py-24 bg-background border-b border-border/60"
+    >
+      <div className="container max-w-6xl mx-auto px-4 sm:px-6">
+        <div className="max-w-2xl mb-12">
+          <p className="font-mono text-xs uppercase tracking-widest text-primary mb-3">
+            Selected Work
+          </p>
+          <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-foreground mb-4">
+            Production Systems & Engineering
+          </h2>
+          <p className="text-muted-foreground leading-relaxed">
+            Industrial automation tools, ETL pipelines, and full-stack software
+            built to replace manual spreadsheets with reliable data
+            infrastructure.
+          </p>
+        </div>
 
-          {/* Projects Grid */}
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {projects.map((project, index) => (
-              <Card
-                key={index}
-                className={`card-gradient p-6 hover-lift hover-glow transition-smooth group ${
-                  project.featured ? "border-primary/30" : ""
-                }`}
-                style={{ animationDelay: `${index * 0.1}s` }}
-              >
-                {/* Project Header */}
-                <div className="mb-4">
-                  {project.featured && (
-                    <span className="inline-block px-2 py-1 bg-primary/20 text-primary text-xs rounded-full mb-3">
-                      Featured
-                    </span>
-                  )}
-                  <h3 className="text-xl font-bold mb-2 group-hover:text-primary transition-smooth">
-                    {project.name}
-                  </h3>
+        <div className="grid md:grid-cols-2 gap-6">
+          {PROJECTS.map((project) => (
+            <article
+              key={project.title}
+              className="group rounded-xl border border-border bg-card p-6 flex flex-col justify-between transition-colors hover:border-primary/40"
+            >
+              <div>
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                  <span className="font-mono text-xs text-muted-foreground">
+                    {project.context}
+                  </span>
+                  <span
+                    className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-mono border ${
+                      project.github
+                        ? "bg-accent/10 text-accent border-accent/25"
+                        : "bg-secondary text-muted-foreground border-border"
+                    }`}
+                  >
+                    {!project.github && (
+                      <Lock className="h-3 w-3" aria-hidden="true" />
+                    )}
+                    {project.status}
+                  </span>
                 </div>
 
-                {/* Project Description */}
-                <p className="text-muted-foreground mb-4 leading-relaxed text-sm">
+                <h3 className="font-display text-xl font-semibold text-foreground mb-3 group-hover:text-primary transition-colors">
+                  {project.title}
+                </h3>
+
+                <div className="mb-4 px-3 py-2 rounded-md bg-primary/5 border border-primary/20">
+                  <p className="font-mono text-xs text-primary">
+                    {project.impact}
+                  </p>
+                </div>
+
+                <p className="text-sm text-muted-foreground leading-relaxed mb-6">
                   {project.description}
                 </p>
+              </div>
 
-                {/* Tech Stack */}
-                <div className="mb-6">
-                  <div className="flex flex-wrap gap-2">
-                    {project.techStack.map((tech, techIndex) => (
-                      <span
-                        key={techIndex}
-                        className="px-2 py-1 bg-secondary/50 text-accent text-xs rounded border border-border"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
+              <div className="space-y-4">
+                <div className="flex flex-wrap gap-1.5">
+                  {project.stack.map((tech) => (
+                    <span
+                      key={tech}
+                      className="px-2.5 py-1 rounded bg-secondary/70 border border-border/80 text-xs font-mono text-foreground/85"
+                    >
+                      {tech}
+                    </span>
+                  ))}
                 </div>
 
-                {/* Project Links */}
-                <div className="flex gap-3">
-                  <Button
-                    size="sm"
-                    variant="outline"
-                    className="flex-1 btn-secondary group/btn"
-                    asChild
-                  >
+                {project.github && (
+                  <div className="pt-2 border-t border-border/60">
                     <a
                       href={project.github}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center justify-center gap-2"
+                      className="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline"
                     >
-                      <Eye className="h-4 w-4 group-hover/btn:scale-110 transition-transform" />
-                      View
+                      <Github className="h-4 w-4" aria-hidden="true" />
+                      View Repository
+                      <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                     </a>
-                  </Button>
-                </div>
-              </Card>
-            ))}
-          </div>
+                  </div>
+                )}
+              </div>
+            </article>
+          ))}
+        </div>
 
-          {/* More Projects CTA */}
-          <div className="text-center mt-12">
-            <p className="text-muted-foreground mb-4">
-              Want to see more of my work?
-            </p>
-            <Button
-              size="lg"
-              variant="outline"
-              className="btn-secondary hover-lift"
-              asChild
-            >
-              <a
-                href="https://github.com/AbdullahTanveer804"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-2"
-              >
-                <Github className="h-5 w-5" />
-                View All Projects on GitHub
-              </a>
-            </Button>
-          </div>
+        <div className="mt-10 flex items-center justify-between flex-wrap gap-4 pt-6 border-t border-border/50">
+          <p className="text-sm text-muted-foreground">
+            Open-source repositories and academic codebases are hosted on
+            GitHub.
+          </p>
+          <a
+            href={PROFILE.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 text-sm font-medium text-foreground hover:text-primary transition-colors"
+          >
+            <Github className="h-4 w-4" aria-hidden="true" />
+            github.com/{PROFILE.githubHandle}
+            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+          </a>
         </div>
       </div>
     </section>
